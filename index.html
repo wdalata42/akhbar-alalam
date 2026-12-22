@@ -157,16 +157,22 @@ const ICONS = {
 </script>
 <script>
 const GN = q => "https://news.google.com/rss/" + q + (q.includes("?") ? "&" : "?") + "hl=ar&gl=EG&ceid=EG:ar";
+/* مصادر مباشرة ترسل CORS مفتوحاً (Access-Control-Allow-Origin: *) فتُجلب من المتصفح
+   بلا وسيط وبلا حد معدل — وهي الضمان ألا يفرغ أي قسم إذا حدّ rss2json الطلبات
+   (خطأ 429: "today's limit of new feeds") كما حدث لأقسام تقنية/صحة/علوم. */
+const DW = sec => "https://rss.dw.com/rdf/rss-ar-" + sec;
+const SKY = "https://www.skynewsarabia.com/rss";
+const D = (url, src, filter) => ({url, src, direct:true, filter});
 const CATS = [
-  {id:"top",   name:"الرئيسية", icon:"home", feeds:[GN(""), "https://feeds.bbci.co.uk/arabic/rss.xml"]},
-  {id:"world", name:"العالم", icon:"globe",   feeds:[GN("headlines/section/topic/WORLD")]},
-  {id:"sudan", name:"السودان", icon:"pin", feeds:[GN("search?q=" + encodeURIComponent("السودان"))]},
-  {id:"biz",   name:"اقتصاد", icon:"chart",   feeds:[GN("headlines/section/topic/BUSINESS")]},
-  {id:"sport", name:"رياضة", icon:"trophy",    feeds:[GN("headlines/section/topic/SPORTS")]},
-  {id:"tech",  name:"تقنية", icon:"cpu",    feeds:[GN("headlines/section/topic/TECHNOLOGY")]},
-  {id:"health",name:"صحة", icon:"heart",      feeds:[GN("headlines/section/topic/HEALTH")]},
-  {id:"sci",   name:"علوم", icon:"flask",     feeds:[GN("headlines/section/topic/SCIENCE")]},
-  {id:"fun",   name:"ترفيه", icon:"film",    feeds:[GN("headlines/section/topic/ENTERTAINMENT")]},
+  {id:"top",   name:"الرئيسية", icon:"home", feeds:[{url:GN("")}, {url:"https://feeds.bbci.co.uk/arabic/rss.xml"}, D(DW("top"),"DW عربية"), D(SKY,"سكاي نيوز عربية")]},
+  {id:"world", name:"العالم", icon:"globe",   feeds:[{url:GN("headlines/section/topic/WORLD")}, D(DW("news"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/(world|middle-east)\//)]},
+  {id:"sudan", name:"السودان", icon:"pin", feeds:[{url:GN("search?q=" + encodeURIComponent("السودان"))}, D(SKY,"سكاي نيوز عربية",/السودان|سودان/), D(DW("all"),"DW عربية",/السودان|سودان/)]},
+  {id:"biz",   name:"اقتصاد", icon:"chart",   feeds:[{url:GN("headlines/section/topic/BUSINESS")}, D(DW("bus"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/business\//)]},
+  {id:"sport", name:"رياضة", icon:"trophy",    feeds:[{url:GN("headlines/section/topic/SPORTS")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/sport\//)]},
+  {id:"tech",  name:"تقنية", icon:"cpu",    feeds:[{url:GN("headlines/section/topic/TECHNOLOGY")}, D(DW("sci"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/technology\//)]},
+  {id:"health",name:"صحة", icon:"heart",      feeds:[{url:GN("headlines/section/topic/HEALTH")}, {url:GN("search?q=" + encodeURIComponent("صحة طبية"))}, D(DW("sci"),"DW عربية")]},
+  {id:"sci",   name:"علوم", icon:"flask",     feeds:[{url:GN("headlines/section/topic/SCIENCE")}, D(DW("sci"),"DW عربية")]},
+  {id:"fun",   name:"ترفيه", icon:"film",    feeds:[{url:GN("headlines/section/topic/ENTERTAINMENT")}, D(DW("cul"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/varieties\//)]},
 ];
 let current = "top", items = [], cache = {};
 
@@ -190,26 +196,60 @@ function clean(html){
   return (d.textContent||"").replace(/\s+/g," ").trim();
 }
 function relTime(dateStr){
-  const t=new Date(dateStr.replace(" ","T")+"Z"), diff=(Date.now()-t)/60000;
+  const t=new Date(dateStr), diff=(Date.now()-t)/60000;
   if(isNaN(diff)) return "";
   if(diff<2) return "الآن";
   if(diff<60) return "قبل "+Math.floor(diff)+" دقيقة";
   if(diff<1440) return "قبل "+Math.floor(diff/60)+" ساعة";
   return "قبل "+Math.floor(diff/1440)+" يوم";
 }
-async function fetchFeed(url){
-  const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url));
-  const j = await r.json();
-  if(j.status!=="ok") throw new Error("feed");
-  return j.items.map(it=>{
-    let title=clean(it.title), src="";
-    const m=title.match(/^(.*)\s+-\s+([^-]{2,40})$/);
-    if(m){title=m[1].trim(); src=m[2].trim();}
-    return {title, src:src||clean(j.feed.title), link:it.link,
-            desc:clean(it.description).slice(0,220),
-            img:it.thumbnail||(it.enclosure&&it.enclosure.link)||"",
-            date:it.pubDate};
+function normDate(d){
+  if(!d) return "";
+  const t = new Date(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(d) ? d.replace(" ","T")+"Z" : d);
+  return isNaN(t) ? "" : t.toISOString();
+}
+function mapItem(title, src, link, desc, img, date){
+  title = clean(title);
+  if(!src){
+    const m = title.match(/^(.*)\s+-\s+([^-]{2,40})$/);
+    if(m){ title = m[1].trim(); src = m[2].trim(); }
+  }
+  return {title, src:src||"", link:link||"", desc:clean(desc).slice(0,220), img:img||"", date:normDate(date)};
+}
+function parseXMLFeed(xml, srcName, filter){
+  const doc = new DOMParser().parseFromString(xml, "text/xml");
+  const chanTitle = clean((doc.querySelector("channel > title")||{}).textContent||"");
+  const out = [];
+  doc.querySelectorAll("item").forEach(it=>{
+    const g = tag => { const el = it.getElementsByTagName(tag)[0]; return el ? el.textContent.trim() : ""; };
+    const enc = it.getElementsByTagName("enclosure")[0];
+    const thumb = it.getElementsByTagName("media:thumbnail")[0] || it.getElementsByTagName("media:content")[0];
+    const item = mapItem(g("title"), srcName||chanTitle, g("link"), g("description"),
+      (enc && enc.getAttribute("url")) || (thumb && thumb.getAttribute("url")) || "",
+      g("pubDate") || g("dc:date"));
+    if(item.title && item.link && (!filter || filter.test(item.link+" "+item.title))) out.push(item);
   });
+  if(!out.length) throw new Error("empty-xml");
+  return out;
+}
+async function fetchXML(url, srcName, filter){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("http "+r.status);
+  return parseXMLFeed(await r.text(), srcName, filter);
+}
+async function fetchFeed(feed){
+  if(feed.direct) return fetchXML(feed.url, feed.src, feed.filter);
+  /* Google News / BBC: rss2json أولاً، فإذا حدّ الطلبات (429) نجرّب وسيط XML بديلاً */
+  try{
+    const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url));
+    const j = await r.json();
+    if(j.status!=="ok" || !j.items || !j.items.length) throw new Error("rss2json");
+    return j.items.map(it=>mapItem(it.title, "", it.link, it.description,
+      it.thumbnail||(it.enclosure&&it.enclosure.link)||"", it.pubDate))
+      .map(it=>{ if(!it.src) it.src = clean(j.feed.title); return it; });
+  }catch(e){
+    return fetchXML("https://api.allorigins.win/raw?url="+encodeURIComponent(feed.url), feed.src, feed.filter);
+  }
 }
 async function load(id, force){
   current=id;
@@ -225,12 +265,20 @@ async function load(id, force){
     all.sort((a,b)=>new Date(b.date)-new Date(a.date));
     if(!all.length) throw new Error("empty");
     items=all.slice(0,40); cache[id]=items;
+    try{ localStorage.setItem("news-"+id, JSON.stringify(items)); }catch(e){}
     $("status").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})+" • "+items.length+" خبراً";
     render();
     if(id==="top") $("tickerTrack").innerHTML =
       items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("") +
       items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("");
   }catch(e){
+    let saved=null;
+    try{ saved=JSON.parse(localStorage.getItem("news-"+id)||"null"); }catch(_){}
+    if(saved && saved.length){
+      items=saved; cache[id]=items;
+      $("status").textContent="تعذّر التحديث الآن — تُعرض آخر عناوين محفوظة لهذا القسم.";
+      render(); return;
+    }
     $("status").textContent="";
     $("hero").innerHTML="";
     $("grid").innerHTML=`<div class="empty">⚠️ تعذّر تحميل الأخبار الآن. تحقق من الاتصال ثم اضغط «تحديث».</div>`;
