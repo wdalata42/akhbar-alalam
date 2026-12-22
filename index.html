@@ -18,6 +18,13 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="أخبار العالم | عناوين الأخبار لحظة بلحظة">
 <meta name="twitter:description" content="موقع أخباري عربي يجمع عناوين أخبار العالم والسودان والاقتصاد والرياضة والتقنية من مصادر عالمية، ويتحدث تلقائياً.">
+<meta property="og:image" content="https://wdalata42.github.io/akhbar-alalam/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أخبار العالم">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3d66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -254,6 +261,13 @@ function render(){
 $("refreshBtn").innerHTML = ICONS.refresh+" تحديث";
 load("top");
 setInterval(()=>{cache={}; load(current,true);}, 10*60*1000);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
