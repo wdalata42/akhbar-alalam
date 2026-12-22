@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://wdalata42.github.io/akhbar-alalam/">
 <meta name="robots" content="index,follow">
 <meta name="author" content="عبدالله">
-<meta name="theme-color" content="#0b3d66">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="أخبار العالم">
@@ -25,117 +25,211 @@
 <meta name="apple-mobile-web-app-title" content="أخبار العالم">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3d66' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c99700' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.rss2json.com">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"أخبار العالم","url":"https://wdalata42.github.io/akhbar-alalam/","inLanguage":"ar","description":"موقع أخباري عربي يجمع عناوين أخبار العالم والسودان والاقتصاد والرياضة والتقنية من مصادر عالمية، ويتحدث تلقائياً.","author":{"@type":"Person","name":"عبدالله"}}
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="description" content="موقع أخباري عربي يجمع عناوين أخبار العالم والسودان والاقتصاد والرياضة والتقنية من مصادر عالمية، ويتحدث تلقائياً.">
 <style>
+  /* ===== تخطيط صحفي كامل بروح المواقع الإخبارية الكبرى ===== */
   :root{
-    --bg:#f4f6f9; --card:#ffffff; --text:#14202e; --muted:#46586a;
-    --accent:#c0392b; --accent2:#0b3d66; --border:#e2e8f0; --ticker:#0b3d66;
+    --bg:#ffffff; --bg2:#f6f6f4; --card:#ffffff; --text:#111111; --muted:#5c5c5c;
+    --gold:#c99700; --gold2:#e8a33d; --gold-soft:#fdf6e3;
+    --red:#c8102e; --dark:#161616; --dark2:#262626;
+    --border:#e4e4e0; --line:#111111;
+    --shadow:0 1px 4px rgba(0,0,0,.05);
   }
   body.dark{
-    --bg:#0d141c; --card:#16212e; --text:#e8eef4; --muted:#a9bccd;
-    --accent:#e74c3c; --accent2:#4da3e0; --border:#24344a; --ticker:#081826;
+    --bg:#131313; --bg2:#181818; --card:#1c1c1c; --text:#f2f2f0; --muted:#b0b0aa;
+    --gold:#e0aa3e; --gold2:#f0bc5a; --gold-soft:#2a2415;
+    --red:#e5484d; --dark:#0b0b0b; --dark2:#1c1c1c;
+    --border:#30302e; --line:#f2f2f0;
+    --shadow:0 1px 4px rgba(0,0,0,.4);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
   a{color:inherit;text-decoration:none}
-  header{background:var(--accent2);color:#fff;padding:18px 16px 14px;text-align:center;position:relative}
-  header h1{font-family:"Cairo",sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:10px}
-  header h1 span{color:#ffb3a7}
-  header p{opacity:.85;font-size:.95rem}
-  #darkBtn{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 14px;cursor:pointer;font-family:inherit}
-  #dateLine{font-size:.85rem;opacity:.8;margin-top:4px}
-  .ticker{background:var(--ticker);color:#fff;display:flex;align-items:center;overflow:hidden;height:42px}
-  .ticker .label{background:var(--accent);padding:0 16px;height:100%;display:flex;align-items:center;font-weight:700;white-space:nowrap;z-index:2}
-  .ticker .track{white-space:nowrap;animation:scroll 90s linear infinite;padding-inline-start:20px}
-  .ticker .track span{margin-inline-end:48px}
+  a:hover{color:var(--gold)}
+  .wrap{max-width:1240px;margin:auto;padding-inline:14px}
+
+  /* الشريط العلوي الرفيع */
+  .topbar{background:var(--dark);color:#d8d8d4;font-size:.82rem}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;min-height:38px;padding-top:4px;padding-bottom:4px}
+  #dateLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  .top-search{display:flex;align-items:center;background:var(--dark2);border:1px solid #3a3a3a;border-radius:999px;padding:2px 12px}
+  .top-search input{background:transparent;border:none;outline:none;color:#fff;font-family:inherit;font-size:.85rem;width:110px;padding:4px 0}
+  .top-search input::placeholder{color:#9a9a94}
+  #darkBtn,#refreshBtn{display:inline-flex;align-items:center;gap:5px;background:transparent;color:#d8d8d4;border:1px solid #3a3a3a;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:.82rem;transition:.2s;white-space:nowrap}
+  #darkBtn:hover,#refreshBtn:hover{border-color:var(--gold);color:var(--gold2)}
+  #darkBtn .ic,#refreshBtn .ic{width:15px;height:15px}
+
+  /* الهيدر */
+  .masthead{background:var(--card);border-bottom:1px solid var(--border)}
+  .masthead .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo-ic{width:46px;height:46px;color:var(--gold);flex:none}
+  .brand h1{font-family:"Almarai",sans-serif;font-size:2.3rem;font-weight:800;line-height:1.15;color:var(--text)}
+  .brand h1 span{color:var(--gold)}
+  .brand p{color:var(--muted);font-size:.9rem}
+  .mast-note{margin-inline-start:auto;text-align:end;color:var(--muted);font-size:.85rem;display:none}
+  .mast-note strong{display:block;color:var(--red);font-family:"Almarai",sans-serif;font-size:1rem}
+
+  /* شريط الأقسام */
+  .mainnav{background:var(--dark);position:sticky;top:0;z-index:15;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  nav{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav button{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#e8e8e4;border:none;border-bottom:3px solid transparent;padding:12px 15px;cursor:pointer;font-family:"Almarai",sans-serif;font-weight:700;font-size:.97rem;white-space:nowrap;transition:.2s}
+  nav button .ic{width:16px;height:16px;opacity:.75}
+  nav button:hover{color:var(--gold2)}
+  nav button.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.06)}
+
+  /* شريط العاجل */
+  .ticker{background:var(--dark2);color:#fff;display:flex;align-items:stretch;overflow:hidden;height:40px}
+  .ticker .label{background:var(--red);color:#fff;padding:0 16px;display:flex;align-items:center;gap:7px;font-family:"Almarai",sans-serif;font-weight:800;white-space:nowrap;z-index:2}
+  .ticker .track{display:flex;align-items:center;white-space:nowrap;animation:scroll 90s linear infinite;padding-inline-start:18px;font-size:.92rem}
+  .ticker .track span{margin-inline-end:46px}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
-  nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 12px 4px;max-width:1100px;margin:auto}
-  nav button{display:inline-flex;align-items:center;gap:7px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:7px 18px;cursor:pointer;font-family:inherit;font-size:.95rem;transition:.2s}
-  nav button:hover{border-color:var(--accent)}
-  nav button.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-  .toolbar{max-width:1100px;margin:12px auto 0;padding:0 12px;display:flex;gap:8px}
-  .toolbar input{flex:1;padding:10px 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit;font-size:1rem}
-  .toolbar button{background:var(--accent2);color:#fff;border:none;border-radius:10px;padding:0 20px;cursor:pointer;font-family:inherit;font-weight:700}
-  main{max-width:1100px;margin:auto;padding:16px 12px 40px}
-  #status{text-align:center;color:var(--muted);padding:8px 0 14px;font-size:.9rem}
-  .hero{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--accent);border-radius:14px;padding:26px;margin-bottom:18px}
-  .hero .tag{color:var(--accent);font-weight:800;font-size:.85rem}
-  .hero h2{font-family:"Cairo",sans-serif;font-weight:800;font-size:1.7rem;line-height:1.5;margin:6px 0}
-  .hero p{color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:.2s}
-  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
-  .card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
-  .card h3{font-family:"Cairo",sans-serif;font-weight:700;font-size:1.08rem;line-height:1.6}
-  .card p{color:var(--muted);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .meta{margin-top:auto;display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;border-top:1px dashed var(--border);padding-top:8px}
-  .meta .src{color:var(--accent2);font-weight:700}
-  .empty{text-align:center;color:var(--muted);padding:50px 10px;font-size:1.05rem}
-  footer{background:var(--accent2);color:#fff;text-align:center;padding:22px 14px;font-size:.9rem}
-  footer p{opacity:.85}
+  .pulse{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  main{padding:16px 0 50px}
+  #status{color:var(--muted);font-size:.86rem;padding:2px 0 12px;border-bottom:1px solid var(--border);margin-bottom:18px}
+
+  /* المنطقة الرئيسية: خبر كبير + قائمة جانبية */
+  .lead{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:30px}
+  .hero .hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--bg2)}
+  .hero .hero-ph{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--dark),#3a2f10);color:var(--gold2)}
+  .hero .hero-ph .ic{width:72px;height:72px;opacity:.85}
+  .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-family:"Almarai",sans-serif;font-weight:800;font-size:.86rem;margin:14px 0 6px}
+  .kicker::before{content:"";width:26px;height:3px;background:var(--gold);display:inline-block}
+  .hero h2{font-family:"Almarai",sans-serif;font-weight:800;font-size:1.75rem;line-height:1.5}
+  .hero p{color:var(--muted);margin-top:8px;font-size:1rem}
+  .byline{color:var(--muted);font-size:.83rem;margin-top:10px}
+  .byline .src{color:var(--gold);font-weight:800;font-family:"Almarai",sans-serif}
+
+  .side-list{border-top:3px solid var(--line);padding-top:6px}
+  .side-list h3,.most-read h3{font-family:"Almarai",sans-serif;font-weight:800;font-size:1.08rem;padding:8px 0 10px}
+  .side-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .side-item:last-child{border-bottom:none}
+  .side-item img{width:96px;height:64px;object-fit:cover;flex:none;background:var(--bg2)}
+  .side-item h4{font-family:"Almarai",sans-serif;font-weight:700;font-size:.99rem;line-height:1.55}
+  .side-item .meta,.card .meta{color:var(--muted);font-size:.79rem;margin-top:4px}
+  .meta .src{color:var(--gold);font-weight:800;font-family:"Almarai",sans-serif}
+
+  /* عناوين الأقسام */
+  .section-head{display:flex;align-items:center;gap:14px;margin:6px 0 18px}
+  .section-head h2{font-family:"Almarai",sans-serif;font-weight:800;font-size:1.35rem;white-space:nowrap}
+  .section-head::before{content:"";width:8px;height:26px;background:var(--gold);flex:none}
+  .section-head::after{content:"";flex:1;height:2px;background:var(--line);opacity:.9}
+
+  /* شبكة الأخبار + الأكثر قراءة */
+  .content{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+  .grid{display:grid;grid-template-columns:1fr;gap:0}
+  .card{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .card img{width:118px;height:82px;object-fit:cover;flex:none;background:var(--bg2)}
+  .card h3{font-family:"Almarai",sans-serif;font-weight:800;font-size:1.05rem;line-height:1.6}
+  .card p{color:var(--muted);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+  .most-read{border-top:3px solid var(--line);padding-top:6px;background:var(--bg2);padding-inline:16px;padding-bottom:8px}
+  .mr-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .mr-item:last-child{border-bottom:none}
+  .mr-num{font-family:"Almarai",sans-serif;font-weight:800;font-size:1.9rem;line-height:1;color:var(--gold);flex:none;min-width:30px;text-align:center}
+  .mr-item h4{font-family:"Almarai",sans-serif;font-weight:700;font-size:.97rem;line-height:1.55}
+  .empty{text-align:center;color:var(--muted);padding:50px 10px;font-size:1.05rem;border:1px dashed var(--border)}
+
   .ic{width:19px;height:19px;flex:none}
-.logo-ic{width:38px;height:38px}
-#darkBtn{display:inline-flex;align-items:center;gap:6px}
-.toolbar button{display:inline-flex;align-items:center;gap:6px}
-.ticker .label{display:flex;align-items:center;gap:7px}
-.pulse{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-@media(max-width:560px){header h1{font-size:1.55rem}.hero h2{font-size:1.3rem}}
-/* accessibility & rendering refinements */
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.skip-link{position:absolute;top:-60px;inset-inline-start:12px;z-index:20;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;transition:top .2s}
-.skip-link:focus{top:10px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}
-.card{content-visibility:auto;contain-intrinsic-size:auto 320px}
-@media(prefers-reduced-motion:reduce){
-  .ticker .track,.pulse{animation:none}
-  .card,nav button,.skip-link{transition:none}
-  .card:hover{transform:none}
-}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .skip-link{position:absolute;top:-60px;inset-inline-start:12px;z-index:30;background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:6px;padding:8px 14px;transition:top .2s}
+  .skip-link:focus{top:10px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}
+
+  @media(min-width:700px){
+    .brand h1{font-size:2.8rem}
+    .mast-note{display:block}
+    .top-search input{width:170px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:22px}
+    .card{flex-direction:column;padding:0 0 18px}
+    .card img{width:100%;height:180px}
+    .hero h2{font-size:2.15rem}
+  }
+  @media(min-width:1024px){
+    .lead{grid-template-columns:2.1fr 1fr;gap:34px}
+    .content{grid-template-columns:1fr 320px;gap:38px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .most-read{position:sticky;top:64px}
+    .hero h2{font-size:2.5rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .ticker .track,.pulse{animation:none}
+    nav button,#darkBtn,#refreshBtn,.skip-link{transition:none}
+  }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى الأخبار</a>
-<header>
-  <button type="button" id="darkBtn" onclick="toggleDark()" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false"></button>
-  <h1><svg class="logo-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> أخبار <span>العالم</span></h1>
-  <p>عناوين الأخبار من حول العالم، لحظة بلحظة</p>
-  <div id="dateLine"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="dateLine"></span>
+    <div class="top-actions">
+      <label class="top-search">
+        <span class="sr-only">ابحث في العناوين</span>
+        <input id="search" type="search" placeholder="ابحث في العناوين…" autocomplete="off" enterkeyhint="search" aria-label="ابحث في العناوين" oninput="render()">
+      </label>
+      <button type="button" id="refreshBtn" onclick="load(current,true)" aria-label="تحديث الأخبار"></button>
+      <button type="button" id="darkBtn" onclick="toggleDark()" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false"></button>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="logo-ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      <div>
+        <h1>أخبار <span>العالم</span></h1>
+        <p>عناوين الأخبار من حول العالم، لحظة بلحظة</p>
+      </div>
+    </div>
+    <div class="mast-note"><strong>تغطية متواصلة</strong>آخر العناوين من مصادر عالمية وعربية</div>
+  </div>
 </header>
+
+<div class="mainnav"><div class="wrap"><nav id="cats" aria-label="أقسام الأخبار"></nav></div></div>
 
 <div class="ticker" role="region" aria-label="شريط الأخبار العاجلة">
   <div class="label"><span class="pulse" aria-hidden="true"></span> عاجل</div>
   <div class="track" id="tickerTrack"><span>جارٍ تحميل آخر العناوين…</span></div>
 </div>
 
-<nav id="cats" aria-label="أقسام الأخبار"></nav>
-
-<div class="toolbar">
-  <label class="sr-only" for="search">ابحث في العناوين</label>
-  <input id="search" type="search" placeholder="ابحث في العناوين…" autocomplete="off" enterkeyhint="search" aria-label="ابحث في العناوين" oninput="render()">
-  <button type="button" id="refreshBtn" onclick="load(current,true)" aria-label="تحديث الأخبار"></button>
-</div>
-
 <main id="main" tabindex="-1">
-  <div id="status" role="status" aria-live="polite">جارٍ تحميل الأخبار…</div>
-  <section id="hero" aria-label="الخبر الرئيسي"></section>
-  <section class="grid" id="grid" aria-label="قائمة الأخبار"></section>
+  <div class="wrap">
+    <div id="status" role="status" aria-live="polite">جارٍ تحميل الأخبار…</div>
+
+    <div class="lead">
+      <section id="hero" aria-label="الخبر الرئيسي"></section>
+      <aside class="side-list" aria-label="أحدث العناوين">
+        <h3>أحدث العناوين</h3>
+        <div id="sideList"></div>
+      </aside>
+    </div>
+
+    <div class="section-head"><h2 id="sectionTitle">آخر الأخبار</h2></div>
+
+    <div class="content">
+      <section class="grid" id="grid" aria-label="قائمة الأخبار"></section>
+      <aside class="most-read" aria-label="الأكثر قراءة">
+        <h3>الأكثر قراءة</h3>
+        <div id="mostRead"></div>
+      </aside>
+    </div>
+  </div>
 </main>
-
-<footer>
-  <p><strong>أخبار العالم</strong> — موقع أخباري من إعداد عبدالله</p>
-  <p>العناوين تُجلب تلقائياً من مصادر إخبارية عالمية، والضغط على أي خبر يفتح المصدر الأصلي.</p>
-</footer>
-
 
 <script>
 const I = p => `<svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -280,30 +374,51 @@ async function load(id, force){
       render(); return;
     }
     $("status").textContent="";
-    $("hero").innerHTML="";
+    $("hero").innerHTML=""; $("sideList").innerHTML=""; $("mostRead").innerHTML="";
     $("grid").innerHTML=`<div class="empty">⚠️ تعذّر تحميل الأخبار الآن. تحقق من الاتصال ثم اضغط «تحديث».</div>`;
   }
 }
 function render(){
   const q=$("search").value.trim();
   const list=q?items.filter(it=>it.title.includes(q)||it.desc.includes(q)):items;
+  const cat=CATS.find(c=>c.id===current);
+  $("sectionTitle").textContent = q ? "نتائج البحث" : (current==="top" ? "آخر الأخبار" : "أخبار "+(cat?cat.name:""));
   if(!list.length){
-    $("hero").innerHTML="";
+    $("hero").innerHTML=""; $("sideList").innerHTML=""; $("mostRead").innerHTML="";
     $("grid").innerHTML=`<div class="empty">لا توجد نتائج مطابقة.</div>`;
     return;
   }
+  const meta = it => `<div class="meta"><span class="src">${it.src}</span> • ${relTime(it.date)}</div>`;
   const h=list[0];
   $("hero").innerHTML=`<article class="hero">
-    <div class="tag">خبر رئيسي • ${h.src} • ${relTime(h.date)}</div>
+    <a href="${h.link}" target="_blank" rel="noopener noreferrer" aria-label="${escAttr(h.title)}">
+      ${h.img?`<img class="hero-img" src="${h.img}" alt="${escAttr(h.title)}" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=hero-ph>'+ICONS.globe+'</div>'">`:`<div class="hero-ph">${ICONS.globe}</div>`}
+    </a>
+    <div class="kicker">الخبر الرئيسي</div>
     <h2><a href="${h.link}" target="_blank" rel="noopener noreferrer">${h.title}</a></h2>
     ${h.desc?`<p>${h.desc}</p>`:""}
+    <div class="byline"><span class="src">${h.src}</span> • ${relTime(h.date)}</div>
   </article>`;
-  $("grid").innerHTML=list.slice(1).map(it=>`
+  $("sideList").innerHTML=list.slice(1,6).map(it=>`
+    <article class="side-item">
+      ${it.img?`<a href="${it.link}" target="_blank" rel="noopener noreferrer"><img src="${it.img}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></a>`:""}
+      <div><h4><a href="${it.link}" target="_blank" rel="noopener noreferrer">${it.title}</a></h4>${meta(it)}</div>
+    </article>`).join("");
+  const gridItems = list.length>6 ? list.slice(6) : list.slice(1);
+  $("grid").innerHTML=gridItems.map(it=>`
     <article class="card">
-      ${it.img?`<img src="${it.img}" alt="${escAttr(it.title)}" loading="lazy" decoding="async" width="600" height="340" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
-      <h3><a href="${it.link}" target="_blank" rel="noopener noreferrer">${it.title}</a></h3>
-      ${it.desc?`<p>${it.desc}</p>`:""}
-      <div class="meta"><span class="src">${it.src}</span><span>${relTime(it.date)}</span></div>
+      ${it.img?`<a href="${it.link}" target="_blank" rel="noopener noreferrer"><img src="${it.img}" alt="${escAttr(it.title)}" loading="lazy" decoding="async" width="600" height="340" referrerpolicy="no-referrer" onerror="this.remove()"></a>`:""}
+      <div>
+        <h3><a href="${it.link}" target="_blank" rel="noopener noreferrer">${it.title}</a></h3>
+        ${it.desc?`<p>${it.desc}</p>`:""}
+        ${meta(it)}
+      </div>
+    </article>`).join("");
+  const mr = (list.length>11 ? list.slice(6,11) : list.slice(1,6));
+  $("mostRead").innerHTML=mr.map((it,i)=>`
+    <article class="mr-item">
+      <span class="mr-num">${i+1}</span>
+      <div><h4><a href="${it.link}" target="_blank" rel="noopener noreferrer">${it.title}</a></h4>${meta(it)}</div>
     </article>`).join("");
 }
 $("refreshBtn").innerHTML = ICONS.refresh+" تحديث";
