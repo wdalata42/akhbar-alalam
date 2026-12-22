@@ -258,15 +258,16 @@ const DW = sec => "https://rss.dw.com/rdf/rss-ar-" + sec;
 const SKY = "https://www.skynewsarabia.com/rss";
 const D = (url, src, filter) => ({url, src, direct:true, filter});
 const CATS = [
-  {id:"top",   name:"الرئيسية", icon:"home", feeds:[{url:GN("")}, {url:"https://feeds.bbci.co.uk/arabic/rss.xml"}, D(DW("top"),"DW عربية"), D(SKY,"سكاي نيوز عربية")]},
-  {id:"world", name:"العالم", icon:"globe",   feeds:[{url:GN("headlines/section/topic/WORLD")}, D(DW("news"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/(world|middle-east)\//)]},
-  {id:"sudan", name:"السودان", icon:"pin", feeds:[{url:GN("search?q=" + encodeURIComponent("السودان"))}, D(SKY,"سكاي نيوز عربية",/السودان|سودان/), D(DW("all"),"DW عربية",/السودان|سودان/)]},
-  {id:"biz",   name:"اقتصاد", icon:"chart",   feeds:[{url:GN("headlines/section/topic/BUSINESS")}, D(DW("bus"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/business\//)]},
+  /* الترتيب: المصدر المباشر الأسرع والأوثق أولاً (DW، CORS مفتوح)، ثم Google/BBC عبر وسيط، ثم سكاي أخيراً */
+  {id:"top",   name:"الرئيسية", icon:"home", feeds:[D(DW("top"),"DW عربية"), {url:GN("")}, {url:"https://feeds.bbci.co.uk/arabic/rss.xml"}, D(SKY,"سكاي نيوز عربية")]},
+  {id:"world", name:"العالم", icon:"globe",   feeds:[D(DW("news"),"DW عربية"), {url:GN("headlines/section/topic/WORLD")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/(world|middle-east)\//)]},
+  {id:"sudan", name:"السودان", icon:"pin", feeds:[{url:GN("search?q=" + encodeURIComponent("السودان"))}, D(DW("all"),"DW عربية",/السودان|سودان/), D(SKY,"سكاي نيوز عربية",/السودان|سودان/)]},
+  {id:"biz",   name:"اقتصاد", icon:"chart",   feeds:[D(DW("bus"),"DW عربية"), {url:GN("headlines/section/topic/BUSINESS")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/business\//)]},
   {id:"sport", name:"رياضة", icon:"trophy",    feeds:[{url:GN("headlines/section/topic/SPORTS")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/sport\//)]},
-  {id:"tech",  name:"تقنية", icon:"cpu",    feeds:[{url:GN("headlines/section/topic/TECHNOLOGY")}, D(DW("sci"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/technology\//)]},
-  {id:"health",name:"صحة", icon:"heart",      feeds:[{url:GN("headlines/section/topic/HEALTH")}, {url:GN("search?q=" + encodeURIComponent("صحة طبية"))}, D(DW("sci"),"DW عربية")]},
-  {id:"sci",   name:"علوم", icon:"flask",     feeds:[{url:GN("headlines/section/topic/SCIENCE")}, D(DW("sci"),"DW عربية")]},
-  {id:"fun",   name:"ترفيه", icon:"film",    feeds:[{url:GN("headlines/section/topic/ENTERTAINMENT")}, D(DW("cul"),"DW عربية"), D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/varieties\//)]},
+  {id:"tech",  name:"تقنية", icon:"cpu",    feeds:[D(DW("sci"),"DW عربية"), {url:GN("headlines/section/topic/TECHNOLOGY")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/technology\//)]},
+  {id:"health",name:"صحة", icon:"heart",      feeds:[D(DW("sci"),"DW عربية"), {url:GN("headlines/section/topic/HEALTH")}, {url:GN("search?q=" + encodeURIComponent("صحة طبية"))}]},
+  {id:"sci",   name:"علوم", icon:"flask",     feeds:[D(DW("sci"),"DW عربية"), {url:GN("headlines/section/topic/SCIENCE")}]},
+  {id:"fun",   name:"ترفيه", icon:"film",    feeds:[D(DW("cul"),"DW عربية"), {url:GN("headlines/section/topic/ENTERTAINMENT")}, D(SKY,"سكاي نيوز عربية",/skynewsarabia\.com\/varieties\//)]},
 ];
 let current = "top", items = [], cache = {};
 
@@ -326,57 +327,99 @@ function parseXMLFeed(xml, srcName, filter){
   if(!out.length) throw new Error("empty-xml");
   return out;
 }
-async function fetchXML(url, srcName, filter){
-  const r = await fetch(url);
+/* مهلة صارمة لكل طلب: مصدر معلّق أو محجوب في شبكة المستخدم لا يجمّد الصفحة أبداً.
+   (allorigins مثلاً قد يعلّق أكثر من 15 ثانية دون رد، وكان يجمّد التحميل كله.) */
+async function fetchT(url, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), ms || 8000);
+  try{ return await fetch(url, {signal: ctl.signal}); }
+  finally{ clearTimeout(timer); }
+}
+async function fetchXML(url, srcName, filter, ms){
+  const r = await fetchT(url, ms || 8000);
   if(!r.ok) throw new Error("http "+r.status);
   return parseXMLFeed(await r.text(), srcName, filter);
 }
 async function fetchFeed(feed){
-  if(feed.direct) return fetchXML(feed.url, feed.src, feed.filter);
-  /* Google News / BBC: rss2json أولاً، فإذا حدّ الطلبات (429) نجرّب وسيط XML بديلاً */
+  if(feed.direct) return fetchXML(feed.url, feed.src, feed.filter, 8000);
+  /* Google News / BBC: rss2json أولاً بمهلة 8 ثوانٍ، فإذا فشل أو حدّ الطلبات (429)
+     نجرّب وسيط XML بديلاً بمهلة أقصر. وسطاء آخرون جُرّبوا حياً في 2026-12-22
+     (codetabs/corsproxy.io/cors.lol/corsfix) وكلها تتطلب مفتاحاً أو تسجيل نطاق. */
   try{
-    const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url));
+    const r = await fetchT("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url), 8000);
     const j = await r.json();
     if(j.status!=="ok" || !j.items || !j.items.length) throw new Error("rss2json");
     return j.items.map(it=>mapItem(it.title, "", it.link, it.description,
       it.thumbnail||(it.enclosure&&it.enclosure.link)||"", it.pubDate))
       .map(it=>{ if(!it.src) it.src = clean(j.feed.title); return it; });
   }catch(e){
-    return fetchXML("https://api.allorigins.win/raw?url="+encodeURIComponent(feed.url), feed.src, feed.filter);
+    return fetchXML("https://api.allorigins.win/raw?url="+encodeURIComponent(feed.url), feed.src, feed.filter, 6000);
   }
+}
+let loadSeq = 0;
+function mergeItems(all){
+  const seen=new Set();
+  return all.filter(it=>{const k=it.title.slice(0,60); if(seen.has(k))return false; seen.add(k); return true;})
+            .sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,40);
+}
+function showRetry(msg){
+  $("status").innerHTML = msg + ' <button type="button" onclick="load(current,true)" style="cursor:pointer;font-family:inherit;font-weight:700">إعادة المحاولة</button>';
+}
+function updateTicker(){
+  $("tickerTrack").innerHTML =
+    items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("") +
+    items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("");
 }
 async function load(id, force){
   current=id;
+  const seq = ++loadSeq;
   document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.id===id;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
   if(cache[id] && !force){ items=cache[id]; render(); return; }
-  $("status").textContent="جارٍ تحميل الأخبار…";
+  $("status").textContent="جارٍ تحميل الأخبار من المصادر…";
   const cat=CATS.find(c=>c.id===id);
-  try{
-    const results=await Promise.allSettled(cat.feeds.map(fetchFeed));
-    let all=results.filter(r=>r.status==="fulfilled").flatMap(r=>r.value);
-    const seen=new Set();
-    all=all.filter(it=>{const k=it.title.slice(0,60); if(seen.has(k))return false; seen.add(k); return true;});
-    all.sort((a,b)=>new Date(b.date)-new Date(a.date));
-    if(!all.length) throw new Error("empty");
-    items=all.slice(0,40); cache[id]=items;
-    try{ localStorage.setItem("news-"+id, JSON.stringify(items)); }catch(e){}
-    $("status").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})+" • "+items.length+" خبراً";
-    render();
-    if(id==="top") $("tickerTrack").innerHTML =
-      items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("") +
-      items.slice(0,12).map(it=>`<span>• ${it.title}</span>`).join("");
-  }catch(e){
+  let all=[], okSources=0, settled=0, shown=false;
+  /* إن لم يصل أي مصدر خلال 15 ثانية: رسالة واضحة مع زر إعادة محاولة بدل تعليق صامت */
+  const slowTimer = setTimeout(()=>{
+    if(seq===loadSeq && !shown)
+      showRetry("الاتصال بطيء ولم تصل أخبار بعد. انتظر قليلاً أو");
+  }, 15000);
+  const finish = () => {
+    if(seq!==loadSeq) return;
+    clearTimeout(slowTimer);
+    if(shown){
+      items=mergeItems(all); cache[id]=items;
+      try{ localStorage.setItem("news-"+id, JSON.stringify(items)); }catch(e){}
+      $("status").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})+" • "+items.length+" خبراً من "+okSources+" مصدر";
+      render();
+      if(id==="top") updateTicker();
+      return;
+    }
     let saved=null;
     try{ saved=JSON.parse(localStorage.getItem("news-"+id)||"null"); }catch(_){}
     if(saved && saved.length){
       items=saved; cache[id]=items;
-      $("status").textContent="تعذّر التحديث الآن — تُعرض آخر عناوين محفوظة لهذا القسم.";
+      showRetry("تعذّر التحديث الآن — تُعرض آخر عناوين محفوظة لهذا القسم.");
       render(); return;
     }
     $("status").textContent="";
     $("hero").innerHTML=""; $("sideList").innerHTML=""; $("mostRead").innerHTML="";
-    $("grid").innerHTML=`<div class="empty">⚠️ تعذّر تحميل الأخبار الآن. تحقق من الاتصال ثم اضغط «تحديث».</div>`;
-  }
+    $("grid").innerHTML=`<div class="empty">⚠️ تعذّر تحميل الأخبار الآن. تحقق من الاتصال ثم <button type="button" onclick="load(current,true)" style="cursor:pointer;font-family:inherit;font-weight:700">إعادة المحاولة</button></div>`;
+  };
+  /* عرض تدريجي: نعرض فور وصول أول مصدر ناجح ونحدّث مع كل مصدر يصل،
+     بدل انتظار كل المصادر — مصدر واحد معلّق كان يجمّد الصفحة كلها. */
+  cat.feeds.forEach(feed=>{
+    fetchFeed(feed).then(list=>{
+      if(seq!==loadSeq) return;
+      okSources++; all=all.concat(list); shown=true;
+      items=mergeItems(all);
+      $("status").textContent="وصلت أخبار من "+okSources+" مصدر… جارٍ إكمال الباقي";
+      render();
+      if(id==="top") updateTicker();
+    }).catch(()=>{}).finally(()=>{
+      settled++;
+      if(settled===cat.feeds.length) finish();
+    });
+  });
 }
 function render(){
   const q=$("search").value.trim();
